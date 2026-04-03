@@ -1,0 +1,797 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dhoby's Limited | Professional Commercial Laundry Services</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700;800&family=Source+Sans+3:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-primary: #070d18;
+            --bg-secondary: #0f1829;
+            --bg-tertiary: #162035;
+            --fg-primary: #f8fafc;
+            --fg-secondary: #a0aec0;
+            --fg-muted: #64748b;
+            --accent: #d97d5f;
+            --accent-light: #f2cc8f;
+            --accent-dark: #b85a3f;
+            --card-bg: rgba(22, 32, 53, 0.7);
+            --border: rgba(255, 255, 255, 0.08);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Source Sans 3', sans-serif;
+            background-color: var(--bg-primary);
+            color: var(--fg-primary);
+            line-height: 1.7;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Playfair Display', serif;
+            font-weight: 700;
+            line-height: 1.2;
+            letter-spacing: -0.02em;
+        }
+
+        .hero-bg {
+            position: relative;
+            background: 
+                linear-gradient(120deg, rgba(7, 13, 24, 0.95) 0%, rgba(15, 24, 41, 0.8) 40%, rgba(22, 32, 53, 0.7) 100%),
+                url('https://images.unsplash.com/photo-1626806787461-102c1bfaaea1?ixlib=rb-4.0.3&auto=format&fit=crop&w=2000&q=80');
+            background-size: cover;
+            background-position: center right;
+            background-attachment: fixed;
+        }
+
+        .floating-circles {
+            position: absolute;
+            width: 100%; height: 100%;
+            overflow: hidden;
+            pointer-events: none;
+        }
+
+        .circle {
+            position: absolute;
+            border-radius: 50%;
+            border: 1px solid rgba(217, 125, 95, 0.1);
+            background: transparent;
+            animation: float 30s infinite ease-in-out;
+        }
+
+        .circle:nth-child(1) { width: 600px; height: 600px; top: -10%; left: -10%; animation-delay: 0s; opacity: 0.3; }
+        .circle:nth-child(2) { width: 400px; height: 400px; bottom: -5%; right: -5%; animation-delay: -5s; opacity: 0.2; }
+
+        @keyframes float {
+            0%, 100% { transform: translate(0, 0); }
+            50% { transform: translate(20px, -20px); }
+        }
+
+        .nav-container {
+            backdrop-filter: blur(30px);
+            background: rgba(7, 13, 24, 0.8);
+            border-bottom: 1px solid var(--border);
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .nav-container.scrolled {
+            background: rgba(7, 13, 24, 0.98);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        .nav-link {
+            position: relative;
+            color: var(--fg-secondary);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.85rem;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+            transition: color 0.3s ease;
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: -4px; left: 0;
+            width: 0; height: 2px;
+            background: var(--accent);
+            transition: width 0.3s ease;
+        }
+
+        .nav-link:hover { color: var(--fg-primary); }
+        .nav-link:hover::after { width: 100%; }
+
+        .mobile-menu {
+            position: fixed;
+            top: 0; right: -100%;
+            width: 100%; max-width: 320px;
+            height: 100vh;
+            background: var(--bg-secondary);
+            z-index: 1000;
+            transition: right 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            padding: 2rem;
+            border-left: 1px solid var(--border);
+        }
+
+        .mobile-menu.active { right: 0; }
+
+        .mobile-overlay {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100vh;
+            background: rgba(0, 0, 0, 0.8);
+            opacity: 0; visibility: hidden;
+            z-index: 999;
+            transition: all 0.3s ease;
+        }
+
+        .mobile-overlay.active { opacity: 1; visibility: visible; }
+
+        .btn-primary {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 1rem 2rem;
+            background: linear-gradient(135deg, var(--accent), var(--accent-dark));
+            color: white;
+            font-weight: 600;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            box-shadow: 0 10px 30px rgba(217, 125, 95, 0.3);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(217, 125, 95, 0.4);
+        }
+
+        .btn-secondary {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 1rem 2rem;
+            background: transparent;
+            color: var(--fg-primary);
+            font-weight: 600;
+            border: 1px solid rgba(255,255,255,0.2);
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .btn-secondary:hover {
+            background: rgba(255,255,255,0.05);
+            border-color: rgba(255,255,255,0.4);
+        }
+
+        .service-card, .team-card {
+            position: relative;
+            overflow: hidden;
+            border-radius: 4px;
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .service-card:hover, .team-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+            border-color: rgba(217, 125, 95, 0.2);
+        }
+
+        .team-image {
+            width: 100%;
+            height: 350px;
+            object-fit: cover;
+            object-position: top;
+            transition: all 0.5s ease;
+            filter: grayscale(20%);
+        }
+
+        .team-card:hover .team-image {
+            transform: scale(1.03);
+            filter: grayscale(0%);
+        }
+
+        .gallery-item {
+            position: relative;
+            overflow: hidden;
+            border-radius: 4px;
+            height: 250px;
+            border: 1px solid var(--border);
+        }
+        
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.05);
+        }
+
+        .gallery-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to top, rgba(7, 13, 24, 0.9), transparent);
+            opacity: 0;
+            transition: opacity 0.4s ease;
+            display: flex;
+            align-items: flex-end;
+            justify-content: center;
+            padding-bottom: 1.5rem;
+            color: white;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+        }
+
+        .gallery-item:hover .gallery-overlay {
+            opacity: 1;
+        }
+
+        .map-wrapper {
+            position: relative;
+            border-radius: 4px;
+            overflow: hidden;
+            border: 1px solid var(--border);
+        }
+        
+        .map-wrapper iframe {
+            filter: grayscale(100%) invert(92%) contrast(83%);
+        }
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: all 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .reveal-delay-1 { transition-delay: 0.1s; }
+        .reveal-delay-2 { transition-delay: 0.2s; }
+        .reveal-delay-3 { transition-delay: 0.3s; }
+
+        .form-input {
+            width: 100%;
+            padding: 1rem 1.25rem;
+            background: rgba(255,255,255,0.03);
+            border: 1px solid var(--border);
+            border-radius: 4px;
+            color: var(--fg-primary);
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        .form-input:focus {
+            outline: none;
+            border-color: var(--accent);
+            background: rgba(255,255,255,0.05);
+        }
+
+        .scroll-progress {
+            position: fixed;
+            top: 0; left: 0;
+            width: 0%; height: 2px;
+            background: var(--accent);
+            z-index: 9999;
+            transition: width 0.1s linear;
+        }
+
+        .section-divider {
+            width: 40px; height: 2px;
+            background: var(--accent);
+            margin: 0 auto 1.5rem;
+        }
+
+        .logo-img {
+            height: 50px;
+            width: auto;
+            border-radius: 50%;
+            object-fit: contain;
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+        
+        .service-image {
+            width: 100%;
+            height: 240px;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+        
+        .service-card:hover .service-image {
+            transform: scale(1.02);
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 0.5rem 1rem;
+            border: 1px solid var(--accent);
+            color: var(--accent);
+            font-size: 0.75rem;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            border-radius: 2px;
+            background: rgba(217, 125, 95, 0.05);
+        }
+    </style>
+</head>
+<body>
+    <div class="scroll-progress" id="scrollProgress"></div>
+    <div class="mobile-overlay" id="mobileOverlay"></div>
+
+    <!-- Mobile Menu -->
+    <nav class="mobile-menu" id="mobileMenu">
+        <div class="flex justify-end mb-8">
+            <button id="closeMenu" class="p-2 text-white hover:text-[var(--accent)] transition-colors">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <line x1="18" y1="6" x2="6" y2="18"></line>
+                    <line x1="6" y1="6" x2="18" y2="18"></line>
+                </svg>
+            </button>
+        </div>
+        <div class="flex flex-col gap-6">
+            <a href="#home" class="nav-link text-lg">Home</a>
+            <a href="#about" class="nav-link text-lg">About Us</a>
+            <a href="#whatwedo" class="nav-link text-lg">What We Do</a>
+            <a href="#team" class="nav-link text-lg">Team</a>
+            <a href="#services" class="nav-link text-lg">Our Services</a>
+            <a href="#gallery" class="nav-link text-lg">Gallery</a>
+            <a href="#location" class="nav-link text-lg">Location</a>
+            <a href="#contact" class="btn-primary">Contact Us</a>
+        </div>
+    </nav>
+
+    <!-- Navigation -->
+    <nav class="nav-container sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-6 py-4">
+            <div class="flex items-center justify-between">
+                <a href="#home" class="flex items-center gap-3">
+                    <img src="https://z-cdn-media.chatglm.cn/files/9d6a608b-0c8f-4130-aa99-1cb7d0d7d0bc.jpg?auth_key=1873974573-50cd29c2bce04732905b1ab641643850-0-1dce080b008c1a336880a17d6738cdc7" alt="Dhoby's Logo" class="logo-img">
+                    <div>
+                        <h1 class="text-lg font-bold text-white leading-tight tracking-wide">DHOBY'S</h1>
+                        <p class="text-[10px] text-[var(--fg-muted)] tracking-widest uppercase">Professional Laundry</p>
+                    </div>
+                </a>
+
+                <div class="hidden lg:flex items-center gap-10">
+                    <a href="#home" class="nav-link">Home</a>
+                    <a href="#about" class="nav-link">About</a>
+                    <a href="#whatwedo" class="nav-link">What We Do</a>
+                    <a href="#team" class="nav-link">Team</a>
+                    <a href="#services" class="nav-link">Our Services</a>
+                    <a href="#gallery" class="nav-link">Gallery</a>
+                    <a href="#location" class="nav-link">Location</a>
+                    <a href="#contact" class="btn-primary">Contact Us</a>
+                </div>
+
+                <button id="menuBtn" class="lg:hidden p-2 text-white">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <line x1="3" y1="12" x2="21" y2="12"></line>
+                        <line x1="3" y1="6" x2="21" y2="6"></line>
+                        <line x1="3" y1="18" x2="21" y2="18"></line>
+                    </svg>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero-bg min-h-screen relative flex items-center">
+        <div class="floating-circles"><div class="circle"></div><div class="circle"></div></div>
+        <div class="relative z-10 max-w-7xl mx-auto px-6 py-32 w-full">
+            <div class="max-w-2xl">
+                <div class="reveal">
+                    <span class="badge mb-8">Established 2012 • Nadi, Fiji</span>
+                </div>
+                <h1 class="text-5xl sm:text-6xl lg:text-7xl font-bold leading-tight mb-6 reveal reveal-delay-1">
+                    Premium Linen
+                    <span class="block text-transparent bg-clip-text bg-gradient-to-r from-[var(--accent)] to-[var(--accent-light)] mt-2">Excellence</span>
+                </h1>
+                <p class="text-lg text-[var(--fg-secondary)] mb-10 reveal reveal-delay-2">
+                    First-class commercial laundry services for hotels, businesses, and the community. Experience reliability, quality, and care.
+                </p>
+                <div class="flex flex-wrap gap-4 reveal reveal-delay-3">
+                    <a href="#services" class="btn-primary">Our Services</a>
+                    <a href="#location" class="btn-secondary">Find Us</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-24 bg-[var(--bg-secondary)]">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="grid lg:grid-cols-2 gap-16 items-center">
+                <div class="reveal">
+                    <p class="text-[var(--accent)] font-semibold tracking-widest text-xs mb-4 uppercase">About Us</p>
+                    <h2 class="text-3xl sm:text-4xl lg:text-5xl font-bold mb-6">Our Story</h2>
+                    <div class="section-divider !mx-0"></div>
+                    <p class="text-[var(--fg-secondary)] mb-6">
+                        Acquired in February 2012, Dhoby's Limited has grown into a premier commercial laundry service. Located in Martintar, Nadi, our facility is equipped with state-of-the-art washers, dryers, pressers, and dry-cleaning units.
+                    </p>
+                    <p class="text-[var(--fg-muted)] text-sm italic">
+                        "Committed to quality, driven by service."
+                    </p>
+                </div>
+                <div class="reveal reveal-delay-2 relative">
+                    <img src="https://z-cdn-media.chatglm.cn/files/012629bd-2c6a-4d79-b1a0-4712ecda023a.jpeg?auth_key=1874213637-472727ba556241baa84da4268a162b76-0-2723912d37fbc61cc436bca5bc7eb986" 
+                         alt="Dhoby's Building" 
+                         class="relative rounded w-full h-[500px] object-cover border border-[var(--border)]">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- What We Do Section -->
+    <section id="whatwedo" class="py-24 bg-[var(--bg-primary)]">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center mb-16 reveal">
+                <p class="text-[var(--accent)] font-semibold tracking-widest text-xs mb-4 uppercase">What We Do</p>
+                <h2 class="text-3xl sm:text-4xl lg:text-5xl font-bold mb-6">Our Expertise</h2>
+                <div class="section-divider"></div>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-6">
+                <div class="service-card p-0 reveal">
+                    <img src="https://z-cdn-media.chatglm.cn/files/ea7917e4-752d-48d9-9f52-25bde47b1454.jpeg?auth_key=1874222287-b2f24f7ac0fc4c9d8727905f96d39298-0-42a825a146c63dac466909e4b252389a" alt="Hotel Linen" class="service-image">
+                    <div class="p-6">
+                        <h3 class="font-bold text-lg mb-2 tracking-wide">Hotel Linen Services</h3>
+                        <p class="text-[var(--fg-secondary)] text-sm">Premium linen care for hotels and resorts. We handle bed sheets, towels, tablecloths, and napkins with utmost care.</p>
+                    </div>
+                </div>
+
+                <!-- Updated Dry Cleaning Image -->
+                <div class="service-card p-0 reveal reveal-delay-1">
+                    <img src="https://z-cdn-media.chatglm.cn/files/f803150d-2f61-4ab2-8af6-689e85b618b4.jpeg?auth_key=1874234398-f167574a2cd247aa8ebfb76295ae4039-0-e8c43862973b32f23d1287999d03c8a7" alt="Dry Cleaning" class="service-image">
+                    <div class="p-6">
+                        <h3 class="font-bold text-lg mb-2 tracking-wide">Dry Cleaning</h3>
+                        <p class="text-[var(--fg-secondary)] text-sm">Expert dry cleaning for delicate fabrics, formal wear, and specialty items.</p>
+                    </div>
+                </div>
+
+                <div class="service-card p-0 reveal reveal-delay-2">
+                    <img src="https://z-cdn-media.chatglm.cn/files/b9527600-7105-43a4-90ed-e74ff3479120.jpeg?auth_key=1874222287-e9a731f36b114688b3d5f2bb2504d95b-0-e1ecddc71b631e8597fafe8c72c7b2d7" alt="Express Service" class="service-image">
+                    <div class="p-6">
+                        <h3 class="font-bold text-lg mb-2 tracking-wide">Express Service</h3>
+                        <p class="text-[var(--fg-secondary)] text-sm">Quick turnaround times for urgent needs with reliable pickup and delivery.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Team Section -->
+    <section id="team" class="py-24 bg-[var(--bg-secondary)]">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center mb-16 reveal">
+                <p class="text-[var(--accent)] font-semibold tracking-widest text-xs mb-4 uppercase">Our Team</p>
+                <h2 class="text-3xl sm:text-4xl lg:text-5xl font-bold mb-6">Leadership</h2>
+                <div class="section-divider"></div>
+            </div>
+
+            <div class="grid sm:grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="team-card reveal">
+                    <div class="overflow-hidden">
+                        <img src="https://z-cdn-media.chatglm.cn/files/58806831-c4bc-4a72-8b31-2bb057457c16.jpg?auth_key=1873974573-850782615cef41b697dadcdd0adac530-0-77028a0db9eec01c579936b8b3f27b38" alt="Mr. Parneel Chand" class="team-image">
+                    </div>
+                    <div class="p-6 text-center">
+                        <h3 class="font-bold text-lg mb-1">Mr. Parneel Chand</h3>
+                        <p class="text-[var(--accent)] text-xs uppercase tracking-wider mb-3">General Manager</p>
+                        <p class="text-[var(--fg-muted)] text-sm">Leading the company with vision and expertise.</p>
+                    </div>
+                </div>
+
+                <div class="team-card reveal reveal-delay-1">
+                    <div class="overflow-hidden">
+                        <img src="https://z-cdn-media.chatglm.cn/files/12070457-41e5-44b3-9c31-c76d33280aa8.jpg?auth_key=1873974573-4aab00fdabad47e8a3ed56522323cad4-0-ca7437bb02bffd67051c3f8ea507b1d1" alt="Mrs. Alanieat Low" class="team-image">
+                    </div>
+                    <div class="p-6 text-center">
+                        <h3 class="font-bold text-lg mb-1">Mrs. Alanieat Low</h3>
+                        <p class="text-[var(--accent)] text-xs uppercase tracking-wider mb-3">Operation Manager</p>
+                        <p class="text-[var(--fg-muted)] text-sm">Ensuring smooth daily operations and high standards.</p>
+                    </div>
+                </div>
+
+                <div class="team-card reveal reveal-delay-2">
+                    <div class="overflow-hidden">
+                        <img src="https://z-cdn-media.chatglm.cn/files/e1f5b631-dcab-4c73-967a-663279e35977.jpg?auth_key=1873974573-e75c1e5053524117af1aba85a2e83251-0-488c86fd7efd994da6b02fc58230c41a" alt="Mr. Jotame" class="team-image">
+                    </div>
+                    <div class="p-6 text-center">
+                        <h3 class="font-bold text-lg mb-1">Mr. Jotame</h3>
+                        <p class="text-[var(--accent)] text-xs uppercase tracking-wider mb-3">Team Coordinator</p>
+                        <p class="text-[var(--fg-muted)] text-sm">Coordinating team efforts for efficient delivery.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Our Services Section - UPDATED DRY CLEANING IMAGE -->
+    <section id="services" class="py-24 bg-[var(--bg-primary)]">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center mb-16 reveal">
+                <p class="text-[var(--accent)] font-semibold tracking-widest text-xs mb-4 uppercase">Our Services</p>
+                <h2 class="text-3xl sm:text-4xl lg:text-5xl font-bold mb-6">What We Offer</h2>
+                <div class="section-divider"></div>
+            </div>
+            
+            <div class="grid sm:grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Service 1 -->
+                <div class="service-card reveal">
+                    <img src="https://z-cdn-media.chatglm.cn/files/967bb45c-50ad-4000-be98-5abd7c6148e9.jpeg?auth_key=1874232965-d1cbd503b96043e9b165d7a4040c2ed9-0-82886c6b78a6d07e184d472c77986746" alt="Industrial Washing" class="service-image">
+                    <div class="p-5">
+                        <h3 class="font-bold text-lg mb-2">Industrial Washing</h3>
+                        <p class="text-[var(--fg-secondary)] text-sm">Large-scale washing solutions for commercial linen needs.</p>
+                    </div>
+                </div>
+
+                <!-- Service 2: Dry Cleaning (UPDATED) -->
+                <div class="service-card reveal reveal-delay-1">
+                    <img src="https://z-cdn-media.chatglm.cn/files/f803150d-2f61-4ab2-8af6-689e85b618b4.jpeg?auth_key=1874234398-f167574a2cd247aa8ebfb76295ae4039-0-e8c43862973b32f23d1287999d03c8a7" alt="Dry Cleaning" class="service-image">
+                    <div class="p-5">
+                        <h3 class="font-bold text-lg mb-2">Dry Cleaning</h3>
+                        <p class="text-[var(--fg-secondary)] text-sm">Expert garment care using professional equipment.</p>
+                    </div>
+                </div>
+
+                <!-- Service 3 -->
+                <div class="service-card reveal reveal-delay-2">
+                    <img src="https://z-cdn-media.chatglm.cn/files/baebb01f-f47b-495d-ba76-1b8bbb1acadb.jpeg?auth_key=1874232965-24a7bfe86dc14ba6a732c5699481b381-0-7b9602878e1a7668dc88fda50521daa4" alt="Linen Care" class="service-image">
+                    <div class="p-5">
+                        <h3 class="font-bold text-lg mb-2">Linen Care</h3>
+                        <p class="text-[var(--fg-secondary)] text-sm">Professional handling of large linen items and bedding.</p>
+                    </div>
+                </div>
+
+                <!-- Service 4 -->
+                <div class="service-card reveal">
+                    <img src="https://z-cdn-media.chatglm.cn/files/eda833bc-6a2d-45cd-b1fc-3e51688f96d8.jpeg?auth_key=1874232965-9b11357dd8d5474280f2f0543ea7dd2b-0-0c95e6a01e2f40f77689a8d8355ca454" alt="Professional Ironing" class="service-image">
+                    <div class="p-5">
+                        <h3 class="font-bold text-lg mb-2">Professional Ironing</h3>
+                        <p class="text-[var(--fg-secondary)] text-sm">High-quality pressing for a crisp, professional finish.</p>
+                    </div>
+                </div>
+
+                <!-- Service 5 -->
+                <div class="service-card reveal reveal-delay-1">
+                    <img src="https://z-cdn-media.chatglm.cn/files/94972a83-06f0-4e41-99a9-ca7afb674dc8.jpeg?auth_key=1874232965-40bb8d848a35481b95378caf6f1a12c8-0-f95f65332ed467c40a966fc186b0824d" alt="Stain Treatment" class="service-image">
+                    <div class="p-5">
+                        <h3 class="font-bold text-lg mb-2">Stain Treatment</h3>
+                        <p class="text-[var(--fg-secondary)] text-sm">Advanced stain removal techniques for tough spots.</p>
+                    </div>
+                </div>
+
+                <!-- Service 6 -->
+                <div class="service-card reveal reveal-delay-2">
+                    <img src="https://z-cdn-media.chatglm.cn/files/6593a170-f664-44d6-bcc5-cb5a7876bbbe.jpeg?auth_key=1874232965-cd04092090a04cec9b7e5f0eb9719746-0-9b39e42539c05a3941d8300fac3fa5dc" alt="Large Item Handling" class="service-image">
+                    <div class="p-5">
+                        <h3 class="font-bold text-lg mb-2">Large Item Handling</h3>
+                        <p class="text-[var(--fg-secondary)] text-sm">Specialized care for oversized fabrics and materials.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gallery Section -->
+    <section id="gallery" class="py-24 bg-[var(--bg-secondary)]">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center mb-16 reveal">
+                <p class="text-[var(--accent)] font-semibold tracking-widest text-xs mb-4 uppercase">Gallery</p>
+                <h2 class="text-3xl sm:text-4xl lg:text-5xl font-bold mb-6">Our Facility</h2>
+                <div class="section-divider"></div>
+            </div>
+            
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-3">
+                <div class="gallery-item reveal">
+                    <img src="https://z-cdn-media.chatglm.cn/files/ea7917e4-752d-48d9-9f52-25bde47b1454.jpeg?auth_key=1874222287-b2f24f7ac0fc4c9d8727905f96d39298-0-42a825a146c63dac466909e4b252389a" alt="Staff Working">
+                    <div class="gallery-overlay">Production</div>
+                </div>
+                
+                <div class="gallery-item reveal reveal-delay-1">
+                    <img src="https://z-cdn-media.chatglm.cn/files/2d54405d-93f9-40a7-bc56-e91c1d261408.jpeg?auth_key=1874222287-22de126cc92840f4a1a8cc2f0b0f3075-0-3cc05a52defaf8376969efc3a60d802e" alt="Office Admin">
+                    <div class="gallery-overlay">Administration</div>
+                </div>
+                
+                <div class="gallery-item reveal reveal-delay-2">
+                    <img src="https://z-cdn-media.chatglm.cn/files/bc7b233a-b6c6-45d1-8d77-2c78f21d0393.jpeg?auth_key=1874222287-26094ddd4f874895aa6bba6d94ad2d95-0-58a963836f04fdbb15093dcfd48b3bff" alt="Industrial Machine">
+                    <div class="gallery-overlay">Equipment</div>
+                </div>
+                
+                <div class="gallery-item reveal reveal-delay-3">
+                    <img src="https://z-cdn-media.chatglm.cn/files/a6cda108-8528-4a3f-b23b-fb330ec6f5af.jpeg?auth_key=1874222287-158bc0da9eaa45dab0e64f34ab74ff4a-0-e2dc0f6e5b44cd58232d92a676d0ef85" alt="Loading Goods">
+                    <div class="gallery-overlay">Logistics</div>
+                </div>
+                
+                <div class="gallery-item reveal col-span-2 md:col-span-2">
+                    <img src="https://z-cdn-media.chatglm.cn/files/b9527600-7105-43a4-90ed-e74ff3479120.jpeg?auth_key=1874222287-e9a731f36b114688b3d5f2bb2504d95b-0-e1ecddc71b631e8597fafe8c72c7b2d7" alt="Van Interior">
+                    <div class="gallery-overlay">Fleet Capacity</div>
+                </div>
+                
+                <div class="gallery-item reveal">
+                    <img src="https://z-cdn-media.chatglm.cn/files/bafaf306-e4ca-452d-be31-434e5efd33fa.jpeg?auth_key=1874222287-befb0a8fe9d043718ceb0a0508409846-0-18d22dfbf33684abc1fdbf74febb70f7" alt="Washing Machine">
+                    <div class="gallery-overlay">Heavy Duty</div>
+                </div>
+                
+                <div class="gallery-item reveal reveal-delay-1">
+                    <img src="https://z-cdn-media.chatglm.cn/files/3f96f447-84d9-45f3-8b76-f6481bbc336d.jpeg?auth_key=1874222287-39500feb6a6b44ec983d2ca6e16f9090-0-4f85f0efddc20fae79e6638d726b0932" alt="Folding Area">
+                    <div class="gallery-overlay">Folding Area</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Location Section -->
+    <section id="location" class="py-24 bg-[var(--bg-primary)]">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="grid lg:grid-cols-2 gap-12 items-center">
+                <div class="reveal order-2 lg:order-1">
+                    <div class="map-wrapper h-[500px] w-full">
+                        <iframe 
+                            width="100%" 
+                            height="100%" 
+                            style="border:0;" 
+                            allowfullscreen="" 
+                            loading="lazy" 
+                            referrerpolicy="no-referrer-when-downgrade"
+                            src="https://www.google.com/maps/embed/v1/place?key=AIzaSyBFw0Qbyq9zTFTd-tUY6dZWTgaQzuU17R8&q=73+Northern+Press+Road+Martintar+Nadi+Fiji&zoom=16">
+                        </iframe>
+                    </div>
+                </div>
+
+                <div class="reveal order-1 lg:order-2">
+                    <p class="text-[var(--accent)] font-semibold tracking-widest text-xs mb-4 uppercase">Location</p>
+                    <h2 class="text-3xl sm:text-4xl lg:text-5xl font-bold mb-6">Visit Our Facility</h2>
+                    <div class="section-divider !mx-0"></div>
+                    
+                    <div class="space-y-6 mt-8">
+                        <div class="flex items-start gap-4">
+                            <div class="w-12 h-12 rounded-full border border-[var(--border)] flex items-center justify-center flex-shrink-0">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold mb-1 text-lg">Address</h4>
+                                <p class="text-[var(--fg-secondary)]">
+                                    73 & 75 Northern Press Road<br>
+                                    Martintar, Nadi<br>
+                                    Fiji Islands
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start gap-4">
+                            <div class="w-12 h-12 rounded-full border border-[var(--border)] flex items-center justify-center flex-shrink-0">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold mb-1 text-lg">Business Hours</h4>
+                                <p class="text-[var(--fg-secondary)]">Mon - Sat: 8:00 AM - 5:00 PM</p>
+                                <p class="text-[var(--fg-secondary)]">Sunday: Closed</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-start gap-4">
+                            <div class="w-12 h-12 rounded-full border border-[var(--border)] flex items-center justify-center flex-shrink-0">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold mb-1 text-lg">Contact</h4>
+                                <p class="text-[var(--fg-secondary)]">+679 9925222</p>
+                                <p class="text-[var(--fg-secondary)]">+679 6623061</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-16 bg-[var(--bg-tertiary)] border-t border-[var(--border)]">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="grid md:grid-cols-3 gap-8 mb-12">
+                <div class="flex flex-col items-start">
+                     <img src="https://z-cdn-media.chatglm.cn/files/9d6a608b-0c8f-4130-aa99-1cb7d0d7d0bc.jpg?auth_key=1873974573-50cd29c2bce04732905b1ab641643850-0-1dce080b008c1a336880a17d6738cdc7" alt="Dhoby's Logo" class="h-16 w-auto mb-4 rounded-full">
+                     <p class="text-[var(--fg-muted)] text-sm">Premium commercial laundry services serving Fiji since 2012.</p>
+                </div>
+                <div>
+                    <h4 class="font-bold text-sm mb-4 uppercase tracking-wider text-[var(--fg-muted)]">Contact</h4>
+                    <p class="text-[var(--fg-primary)] text-sm mb-2">+679 9925222</p>
+                    <p class="text-[var(--fg-primary)] text-sm mb-2">+679 6623061</p>
+                    <p class="text-[var(--fg-muted)] text-sm">Mon - Sat: 8AM - 5PM</p>
+                </div>
+                <div>
+                    <h4 class="font-bold text-sm mb-4 uppercase tracking-wider text-[var(--fg-muted)]">Location</h4>
+                    <p class="text-[var(--fg-primary)] text-sm">73 & 75 Northern Press Road<br>Martintar, Nadi<br>Fiji Islands</p>
+                </div>
+            </div>
+            
+            <div class="text-center pt-8 border-t border-[var(--border)]">
+                <p class="text-[var(--fg-muted)] text-xs tracking-wider">© 2026 Dhoby's Limited. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Scroll Progress & Nav Effects
+        const scrollProgress = document.getElementById('scrollProgress');
+        const nav = document.querySelector('.nav-container');
+        
+        window.addEventListener('scroll', () => {
+            const scrollTop = window.scrollY;
+            const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+            const scrollPercent = Math.max(0, Math.min(100, (scrollTop / docHeight) * 100));
+            scrollProgress.style.width = scrollPercent + '%';
+            
+            if (window.scrollY > 50) nav.classList.add('scrolled');
+            else nav.classList.remove('scrolled');
+        });
+
+        // Mobile Menu
+        const menuBtn = document.getElementById('menuBtn');
+        const closeMenu = document.getElementById('closeMenu');
+        const mobileMenu = document.getElementById('mobileMenu');
+        const mobileOverlay = document.getElementById('mobileOverlay');
+
+        menuBtn.addEventListener('click', () => {
+            mobileMenu.classList.add('active');
+            mobileOverlay.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        });
+
+        const closeMobileMenuFn = () => {
+            mobileMenu.classList.remove('active');
+            mobileOverlay.classList.remove('active');
+            document.body.style.overflow = '';
+        };
+
+        closeMenu.addEventListener('click', closeMobileMenuFn);
+        mobileOverlay.addEventListener('click', closeMobileMenuFn);
+        mobileMenu.querySelectorAll('a').forEach(link => link.addEventListener('click', closeMobileMenuFn));
+
+        // Reveal Animation
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) entry.target.classList.add('active');
+            });
+        }, { threshold: 0.15 });
+
+        document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+    </script>
+</body>
+</html>
